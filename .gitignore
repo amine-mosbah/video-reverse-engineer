@@ -22,8 +22,9 @@ renders/
 **/film/assets/brand/
 **/film/index.html
 **/film/.hyperframes/
-**/qa/
-**/audio/
+productions/**/qa/
+productions/**/audio/
+productions/**/sfx/
 **/sfx-cache/
 **/music/music.html
 posts/out/

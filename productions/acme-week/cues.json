@@ -1,0 +1,208 @@
+{
+ "cues": {
+  "bpm": 120,
+  "beat": 0.5,
+  "duration": 16.75,
+  "hookType": 0.25,
+  "drop0": 0.5,
+  "dropStep": 0.375,
+  "open": 3.5,
+  "turn": 6.0,
+  "turnType": 6.25,
+  "plan": 8.0,
+  "cursorIn": 8.25,
+  "click": 9.5,
+  "fly": 9.625,
+  "approve": 11.0,
+  "approveType": 11.125,
+  "click2": 12.25,
+  "end": 13.25,
+  "hook1": "Your week fills up",
+  "hook2": "before Monday starts.",
+  "turnText": "Acme plans it.",
+  "brandName": "Acme",
+  "approveText": "You approve it.",
+  "endLine": "Plan the week your team will actually have.",
+  "url": "acme.example",
+  "panelTitle": "This week",
+  "button": "Plan my week",
+  "approveBtn": "Approve",
+  "calTitle": "Your week",
+  "days": [
+   "Mon",
+   "Tue",
+   "Wed",
+   "Thu",
+   "Fri"
+  ],
+  "cpsHook": 22.0,
+  "cpsTurn": 20.0,
+  "cpsApprove": 22.0,
+  "meetings": [
+   {
+    "label": "Standup",
+    "d": 0,
+    "s": 0,
+    "n": 1,
+    "d2": 0,
+    "s2": 0,
+    "t": 0.5
+   },
+   {
+    "label": "Sync",
+    "d": 0,
+    "s": 4,
+    "n": 2,
+    "d2": 0,
+    "s2": 10,
+    "t": 0.875
+   },
+   {
+    "label": "1:1",
+    "d": 0,
+    "s": 9,
+    "n": 2,
+    "d2": 0,
+    "s2": 12,
+    "t": 1.25
+   },
+   {
+    "label": "Review",
+    "d": 1,
+    "s": 1,
+    "n": 2,
+    "d2": 1,
+    "s2": 9,
+    "t": 1.625
+   },
+   {
+    "label": "Planning",
+    "d": 1,
+    "s": 6,
+    "n": 3,
+    "d2": 1,
+    "s2": 11,
+    "t": 2.0
+   },
+   {
+    "label": "Catch up",
+    "d": 1,
+    "s": 12,
+    "n": 2,
+    "d2": 1,
+    "s2": 14,
+    "t": 2.375
+   },
+   {
+    "label": "Interview",
+    "d": 2,
+    "s": 3,
+    "n": 2,
+    "d2": 2,
+    "s2": 10,
+    "t": 2.75
+   },
+   {
+    "label": "Demo",
+    "d": 2,
+    "s": 8,
+    "n": 2,
+    "d2": 2,
+    "s2": 12,
+    "t": 3.125
+   },
+   {
+    "label": "Support",
+    "d": 2,
+    "s": 13,
+    "n": 2,
+    "d2": 2,
+    "s2": 14,
+    "t": 3.5
+   },
+   {
+    "label": "All hands",
+    "d": 3,
+    "s": 0,
+    "n": 2,
+    "d2": 3,
+    "s2": 0,
+    "t": 3.875
+   },
+   {
+    "label": "Budget",
+    "d": 3,
+    "s": 6,
+    "n": 2,
+    "d2": 3,
+    "s2": 9,
+    "t": 4.25
+   },
+   {
+    "label": "Sync",
+    "d": 3,
+    "s": 11,
+    "n": 2,
+    "d2": 3,
+    "s2": 12,
+    "t": 4.625
+   },
+   {
+    "label": "Retro",
+    "d": 4,
+    "s": 2,
+    "n": 2,
+    "d2": 4,
+    "s2": 11,
+    "t": 5.0
+   },
+   {
+    "label": "Status",
+    "d": 4,
+    "s": 7,
+    "n": 1,
+    "d2": 4,
+    "s2": 13,
+    "t": 5.375
+   }
+  ],
+  "tasks": [
+   {
+    "label": "Write the Q1 plan",
+    "d": 0,
+    "s": 2,
+    "n": 6,
+    "t": 9.625
+   },
+   {
+    "label": "Hiring brief",
+    "d": 2,
+    "s": 1,
+    "n": 6,
+    "t": 9.805
+   },
+   {
+    "label": "Onboarding update",
+    "d": 4,
+    "s": 1,
+    "n": 7,
+    "t": 9.985
+   }
+  ],
+  "hookEnd": 1.205,
+  "turnEnd": 6.95,
+  "approveEnd": 11.807,
+  "approved": 12.31,
+  "endLogo": 13.3,
+  "endLineT": 14.25,
+  "endUrlT": 15.0
+ },
+ "clips": {
+  "__C_main__": 0,
+  "__D_main__": 13.65,
+  "__C_end__": 13.05,
+  "__D_end__": 3.7
+ },
+ "sfx": [],
+ "voice": []
+}

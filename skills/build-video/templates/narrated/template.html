@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=__WIDTH__, height=__HEIGHT__" />
+    <title>__TITLE__</title>
+    <script src="assets/js/gsap.min.js"></script>
+    <script src="assets/js/three.min.js"></script>
+    <script src="assets/js/RoomEnvironment.js"></script>
+    <script src="assets/js/SVGLoader.js"></script>
+    <style>
+      __BRAND_CSS__
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--night); }
+      #root { position: relative; width: 1080px; height: 1350px; overflow: hidden; font-family: var(--font-display); color: #fff; background: var(--night); }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      .abs { position: absolute; }
+
+      /* background: night gradient, a drifting dot grid, a slow accent glow */
+      #bg { background: radial-gradient(ellipse 80% 60% at 50% 38%, color-mix(in srgb, var(--deep) 75%, var(--night)) 0%, var(--night) 72%); }
+      #dots { position: absolute; left: -60px; top: -60px; right: -60px; bottom: -60px; background-image: radial-gradient(rgba(255,255,255,0.10) 1.4px, transparent 1.8px); background-size: 40px 40px;
+        mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 80%); -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 80%); }
+      #glow { left: 140px; top: 260px; width: 800px; height: 520px; border-radius: 50%; filter: blur(130px); background: var(--accent); opacity: 0.22; }
+
+      /* one headline per line, words rise in as they are spoken */
+      .line { position: absolute; left: 90px; width: 900px; top: 380px; text-align: center; font-size: 92px; font-weight: 660; letter-spacing: -0.045em; line-height: 1.05; text-wrap: balance; opacity: 0; }
+      .line .w { display: inline-block; opacity: 0.28; margin: 0 0.12em; }
+      .line .w.k { color: var(--accent); }
+      .card { position: absolute; left: 240px; top: 820px; width: 600px; height: 120px; border-radius: 28px; background: linear-gradient(160deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+        border: 1.5px solid rgba(255,255,255,0.16); box-shadow: 0 40px 90px rgba(0,0,0,0.45); opacity: 0; }
+      .card b { position: absolute; left: 32px; top: 34px; height: 18px; border-radius: 9px; background: rgba(255,255,255,0.28); }
+      .card b + b { top: 66px; background: color-mix(in srgb, var(--accent) 70%, transparent); }
+
+      /* captions: burned in for every spoken line, the current word highlighted */
+      #cap { left: 60px; width: 960px; top: 1130px; text-align: center; font-size: 46px; font-weight: 600; letter-spacing: -0.02em; z-index: 5; }
+      #cap span { padding: 6px 4px; border-radius: 10px; color: rgba(255,255,255,0.92); }
+      #cap span.on { color: var(--night); background: #fff; }
+      #capbg { left: 120px; width: 840px; top: 1105px; height: 110px; border-radius: 30px; background: rgba(0,0,0,0.38); filter: blur(18px); z-index: 4; }
+
+      #s-end { z-index: 10; }
+      #gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; }
+      #endLine { top: 790px; left: 90px; width: 900px; text-align: center; font-size: 54px; font-weight: 600; letter-spacing: -0.035em; line-height: 1.15; text-wrap: balance; }
+      #endUrl { top: 975px; left: 0; width: 1080px; text-align: center; font-size: 32px; color: color-mix(in srgb, #fff 65%, transparent); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-width="__WIDTH__" data-height="__HEIGHT__" data-fps="__FPS__">
+      <div id="bg" class="clip scene" data-start="0" data-duration="__DURATION__" data-track-index="0">
+        <div id="dots"></div><div id="glow" class="abs"></div>
+      </div>
+      <div id="s-main" class="clip scene" data-start="__C_main__" data-duration="__D_main__" data-track-index="1">
+        <div id="lines"></div>
+        <div id="capbg" class="abs"></div><div id="cap" class="abs"></div>
+      </div>
+      <div id="s-end" class="clip scene" data-start="__C_end__" data-duration="__D_end__" data-track-index="2">
+        <canvas id="gl" width="1080" height="1350"></canvas>
+        <div id="endLine" class="abs"></div><div id="endUrl" class="abs"></div>
+      </div>
+      <audio id="mix" class="clip" src="assets/mix.wav" data-start="0" data-duration="__DURATION__" data-track-index="20" data-volume="1"></audio>
+    </div>
+
+    <script>
+      const C = __CUES__;
+      const BRAND = __BRAND__;
+      const $ = (s) => document.querySelector(s);
+      const IN = "expo.out", OUT = "power3.in";
+      const body = C.lines.filter((l) => !l.end);
+
+      // headlines: the on-screen text of each line; each word lights up when a spoken word matches it
+      const norm = (w) => w.toLowerCase().replace(/[^a-z0-9']/g, "");
+      $("#lines").innerHTML = body.map((l, i) => `<div class="line" id="L${i}">${l.screen.split(" ").map((w, j) => `<span class="w${j === l.screen.split(" ").length - 1 ? " k" : ""}">${w}</span>`).join(" ")}</div><div class="card" id="K${i}"><b style="width:${300 + 90 * (i % 3)}px"></b><b style="width:${180 + 60 * i}px"></b></div>`).join("");
+      $("#endLine").textContent = C.endLine; $("#endUrl").textContent = C.url;
+
+      function renderCaption(t) {
+        const g = C.captions.find((c) => t >= c.t0 - 0.05 && t < c.t1);
+        const el = $("#cap");
+        if (!g) { el.innerHTML = ""; $("#capbg").style.opacity = 0; return; }
+        $("#capbg").style.opacity = 1;
+        el.innerHTML = g.words.map((w) => `<span class="${t >= w.t0 && t < w.t1 + 0.08 ? "on" : ""}">${w.w}</span>`).join(" ");
+      }
+
+      function build() {
+        const tl = gsap.timeline({ paused: true });
+        const D = C.duration, clk = { t: 0 };
+        tl.fromTo(clk, { t: 0 }, { t: D, duration: D, ease: "none", onUpdate() { renderCaption(clk.t); } }, 0);
+        tl.fromTo("#dots", { x: 0, y: 0 }, { x: -40, y: -40, duration: D, ease: "none" }, 0);
+        tl.fromTo("#glow", { x: -60, scale: 0.9 }, { x: 80, scale: 1.1, duration: D, ease: "sine.inOut" }, 0);
+        body.forEach((l, i) => {
+          const next = body[i + 1] ? body[i + 1].t0 : C.end;
+          const el = `#L${i}`, words = document.querySelectorAll(`${el} .w`);
+          // the headline arrives just before its line starts and leaves just before the next one
+          // the first headline is on screen from frame 0 (frame 0 is the thumbnail); later ones rise in
+          if (i === 0) gsap.set(el, { opacity: 1 });
+          else tl.fromTo(el, { opacity: 0, y: 40, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: IN }, l.t0 - 0.3);
+          tl.to(el, { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.3, ease: OUT }, next - 0.32);
+          tl.fromTo(`#K${i}`, { opacity: 0, y: 60, rotationX: 30, transformPerspective: 900 }, { opacity: 1, y: 0, rotationX: 8, duration: 0.7, ease: IN }, l.t0);
+          tl.to(`#K${i}`, { opacity: 0, y: 40, duration: 0.3, ease: OUT }, next - 0.32);
+          // each on-screen word brightens on the spoken word that matches it, else spread over the line
+          if (i === 0) { words.forEach((w) => gsap.set(w, { opacity: 1 })); return; } // the hook reads in full from frame 0
+          words.forEach((w, j) => {
+            const hit = l.words.find((x) => norm(x.w) === norm(w.textContent));
+            const at = hit ? hit.t0 : l.t0 + (j / words.length) * (l.t1 - l.t0);
+            tl.to(w, { opacity: 1, duration: 0.18, ease: "power2.out" }, at);
+          });
+        });
+        tl.fromTo("#endLine", { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: IN }, C.end + 1.0);
+        tl.fromTo("#endUrl", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: IN }, C.end + 1.6);
+        return tl;
+      }
+
+      // the 3D logo, light faces for a dark background (brand logo3d.face_dark)
+      const GL = { ready: false, render: () => {} };
+      const seg = (t, a, b, e = (x) => x) => e(Math.max(0, Math.min(1, (t - a) / (b - a))));
+      const ease = { out: (x) => 1 - Math.pow(1 - x, 4), sine: (x) => 0.5 - Math.cos(Math.PI * x) / 2 };
+      const mix = (a, b, k) => a + (b - a) * k;
+      async function setup3D() {
+        const L = BRAND.logo3d || {};
+        const lin = (hex) => new THREE.Color(hex).convertSRGBToLinear();
+        const renderer = new THREE.WebGLRenderer({ canvas: $("#gl"), antialias: true, alpha: true, preserveDrawingBuffer: true });
+        renderer.setPixelRatio(1); renderer.setSize(1080, 1350, false);
+        renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        const scene = new THREE.Scene();
+        scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+        const camera = new THREE.PerspectiveCamera(30, 1080 / 1350, 0.1, 100); camera.position.set(0, 0, 8);
+        const key = new THREE.DirectionalLight(0xffffff, 1.3); key.position.set(-3, 4, 6); scene.add(key);
+        const rim = new THREE.PointLight(lin(L.rim || "#ffffff"), 2.6, 20); rim.position.set(4, 1, 3); scene.add(rim);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.25));
+        const svg = await new THREE.SVGLoader().loadAsync("assets/brand/logo3d.svg");
+        const logo = new THREE.Group(), lg = new THREE.Group(); logo.add(lg); scene.add(logo);
+        const faceM = new THREE.MeshBasicMaterial({ color: lin(L.face_dark || "#ffffff"), toneMapped: false });
+        const sideM = new THREE.MeshStandardMaterial({ color: lin(L.side || "#888888"), metalness: 0.2, roughness: 0.35, envMapIntensity: 0.5, emissive: lin(L.side || "#888888"), emissiveIntensity: 0.25 });
+        svg.paths.forEach((p) => THREE.SVGLoader.createShapes(p).forEach((sh) => {
+          lg.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: L.depth || 18, bevelEnabled: true, bevelThickness: 2.4, bevelSize: 1.2, bevelSegments: 4, curveSegments: 24 }), [faceM, sideM]));
+        }));
+        lg.rotation.x = Math.PI;
+        const box = new THREE.Box3().setFromObject(lg), sz = box.getSize(new THREE.Vector3());
+        const s = (L.width_world || 2.3) / sz.x; lg.scale.set(s, s, s); box.setFromObject(lg); lg.position.sub(box.getCenter(new THREE.Vector3()));
+        const yaw0 = -((L.max_yaw_deg || 34) * Math.PI) / 180;
+        function render(t) {
+          const on = t >= C.end - 0.2;
+          logo.visible = on;
+          if (on) {
+            const kIn = seg(t, C.end - 0.2, C.end + 1.3, ease.out), settle = seg(t, C.end + 1.2, C.duration, ease.sine);
+            logo.position.set(0, mix(0.36, 0.44, kIn), mix(-4.2, 0, kIn));
+            logo.rotation.set(mix(0.18, 0, kIn), mix(yaw0, 0, kIn) + mix(0, 0.12, settle) - 0.06, 0);
+            rim.position.set(mix(-4, 4, seg(t, C.end, C.end + 2.6)), 1.2, 0.6);
+          }
+          renderer.render(scene, camera);
+        }
+        GL.render = render; GL.ready = true; render(0);
+      }
+      window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.gl = setup3D();
+      window.addEventListener("hf-seek", (e) => { if (GL.ready) GL.render(e.detail.time); });
+
+      const fam = getComputedStyle(document.documentElement).getPropertyValue("--font-display").split(",")[0].trim();
+      document.fonts.load(`660 90px ${fam}`).then(() => document.fonts.ready).then(() => {
+        const tl = build();
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+        tl.seek(0);
+      });
+    </script>
+  </body>
+</html>

@@ -20,8 +20,16 @@
     "ok_soft": "#DDF3E7"
   },
   "fonts": {
-    "display": { "family": "Geist", "file": "fonts/Geist.ttf", "weight": "100 900" },
-    "body": { "family": "Geist", "file": "fonts/Geist.ttf", "weight": "100 900" },
+    "display": {
+      "family": "Geist",
+      "file": "fonts/Geist.ttf",
+      "weight": "100 900"
+    },
+    "body": {
+      "family": "Geist",
+      "file": "fonts/Geist.ttf",
+      "weight": "100 900"
+    },
     "bold_file": "fonts/Geist-Bold.ttf",
     "license": "fonts/OFL.txt"
   },
@@ -39,21 +47,47 @@
     "rim": "#FFB38F",
     "depth": 18,
     "max_yaw_deg": 34,
-    "width_world": 2.3
+    "width_world": 2.3,
+    "face_dark": "#FFFFFF"
   },
-  "format": { "width": 1080, "height": 1350, "fps": 30 },
-  "audio": { "lufs": -14, "true_peak": -1.5 },
+  "format": {
+    "width": 1080,
+    "height": 1350,
+    "fps": 30
+  },
+  "audio": {
+    "lufs": -14,
+    "true_peak": -1.5
+  },
   "voice": {
     "provider": "elevenlabs",
     "model": "eleven_v3",
     "voice_id": "",
-    "settings": { "stability": 0.5, "similarity_boost": 0.75, "use_speaker_boost": true },
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "use_speaker_boost": true
+    },
     "seed": 20261208,
-    "words_per_second": [1.7, 2.2]
+    "words_per_second": [
+      1.7,
+      2.2
+    ]
   },
   "rules": {
-    "banned_chars": ["—", "–", "!"],
-    "banned_phrases": ["game changer", "revolutionary", "AI-powered", "seamless", "next level", "unlock"],
+    "banned_chars": [
+      "—",
+      "–",
+      "!"
+    ],
+    "banned_phrases": [
+      "game changer",
+      "revolutionary",
+      "AI-powered",
+      "seamless",
+      "next level",
+      "unlock"
+    ],
     "no_emoji": true,
     "min_primary_px": 34,
     "min_secondary_px": 24,

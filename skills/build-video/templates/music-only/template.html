@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=__WIDTH__, height=__HEIGHT__" />
+    <title>__TITLE__</title>
+    <script src="assets/js/gsap.min.js"></script>
+    <script src="assets/js/three.min.js"></script>
+    <script src="assets/js/RoomEnvironment.js"></script>
+    <script src="assets/js/SVGLoader.js"></script>
+    <style>
+      /* Brand tokens (--paper, --ink, --accent, ...) and @font-face come from brand.json via build.py */
+      __BRAND_CSS__
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--paper); }
+      #root { position: relative; width: 1080px; height: 1350px; overflow: hidden; font-family: var(--font-display); color: var(--ink); background: var(--paper); }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      .abs { position: absolute; }
+      .ch { display: inline; white-space: pre; }
+      .caret { position: absolute; left: 0; top: 0; width: 7px; border-radius: 4px; background: var(--accent); opacity: 0; }
+
+      /* background: warm paper, two slow glows, a faint dot grid */
+      #bg { z-index: 0; background: var(--paper); }
+      #dots { position: absolute; inset: 0; background-image: radial-gradient(color-mix(in srgb, var(--ink) 9%, transparent) 1.3px, transparent 1.6px); background-size: 36px 36px; opacity: 0.7; }
+      .glow { position: absolute; border-radius: 50%; filter: blur(110px); }
+      #glow1 { left: -260px; top: 760px; width: 820px; height: 620px; background: var(--accent-soft); opacity: 0.9; }
+      #glow2 { left: 560px; top: -180px; width: 720px; height: 560px; background: color-mix(in srgb, var(--glow) 55%, var(--paper)); opacity: 0.55; }
+
+      /* headlines */
+      .head { left: 0; width: 1080px; text-align: center; font-weight: 640; letter-spacing: -0.045em; line-height: 1.06; }
+      #hook { top: 132px; font-size: 86px; z-index: 6; }
+      #hook .l2 { color: color-mix(in srgb, var(--accent) 82%, var(--ink)); }
+      #apHead { top: 120px; font-size: 84px; z-index: 6; }
+
+      /* the dark band for the turn */
+      #band { left: 0; top: 0; width: 1080px; height: 1350px; z-index: 8; background: radial-gradient(ellipse 90% 70% at 50% 45%, color-mix(in srgb, var(--deep) 70%, var(--night)) 0%, var(--night) 70%); }
+      #band .edge { position: absolute; left: 0; right: 0; bottom: -2px; height: 6px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0.8; }
+      #turn { top: 590px; font-size: 92px; color: #fff; }
+      #turn .b { color: var(--accent); font-weight: 760; }
+
+      /* the calendar card */
+      #cal { left: 60px; top: 0; width: 960px; z-index: 4; background: #fff; border-radius: 34px; border: 2px solid var(--line);
+        box-shadow: 0 2px 0 rgba(0,0,0,0.03), 0 60px 120px color-mix(in srgb, var(--deep) 18%, transparent), 0 12px 28px color-mix(in srgb, var(--deep) 8%, transparent); }
+      #cal .top { height: 100px; display: flex; align-items: center; gap: 18px; padding: 0 32px; border-bottom: 2px solid var(--line); }
+      #cal .top .t { font-size: 38px; font-weight: 660; letter-spacing: -0.03em; }
+      .chip { position: relative; height: 46px; min-width: 150px; border-radius: 999px; font-size: 24px; font-weight: 640; }
+      .chip span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; padding: 0 18px; white-space: nowrap; }
+      .chip .draft { background: var(--accent-soft); color: color-mix(in srgb, var(--accent) 75%, var(--ink)); }
+      .chip .ok { background: var(--ok-soft); color: var(--ok); opacity: 0; }
+      .btn { margin-left: auto; height: 60px; padding: 0 30px; border-radius: 16px; background: var(--ink); color: #fff; font-size: 26px; font-weight: 620; display: inline-flex; align-items: center; }
+      #cal .days { display: flex; height: 58px; align-items: center; padding-left: 108px; font-size: 25px; font-weight: 600; color: var(--muted); }
+      #cal .days div { flex: 1; text-align: center; }
+      #grid { position: relative; margin: 0 32px 30px; height: 608px; }
+      #grid .row { position: absolute; left: 76px; right: 0; height: 0; border-top: 2px dashed color-mix(in srgb, var(--line) 80%, transparent); }
+      #grid .hr { position: absolute; left: 0; width: 64px; text-align: right; font-size: 22px; color: var(--muted); transform: translateY(-50%); }
+      .blk { position: absolute; border-radius: 12px; padding: 3px 10px; overflow: hidden; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 27px; white-space: nowrap; }
+      .blk.s1 { padding-top: 1px; line-height: 27px; }
+      .meet { background: #efede8; color: color-mix(in srgb, var(--ink) 78%, var(--paper)); border-left: 6px solid color-mix(in srgb, var(--deep) 55%, var(--paper)); }
+      .focus { background: linear-gradient(160deg, var(--accent-soft), color-mix(in srgb, var(--accent) 22%, #fff)); color: var(--ink); border-left: 6px solid var(--accent); white-space: normal; font-weight: 660; padding: 6px 8px 6px 10px;
+        box-shadow: 0 10px 26px color-mix(in srgb, var(--accent) 30%, transparent); }
+
+      /* the task panel */
+      #panel { left: 90px; top: 0; width: 900px; z-index: 5; background: #fff; border-radius: 30px; border: 2px solid var(--line); padding: 26px 30px 28px;
+        box-shadow: 0 40px 90px color-mix(in srgb, var(--deep) 16%, transparent); }
+      #panel .t { font-size: 30px; font-weight: 640; color: var(--muted); letter-spacing: -0.01em; margin-bottom: 12px; }
+      .task { display: flex; align-items: center; gap: 18px; height: 62px; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; }
+      .task i { width: 30px; height: 30px; border-radius: 9px; border: 3px solid color-mix(in srgb, var(--ink) 25%, transparent); flex: none; position: relative; }
+      .task i b { position: absolute; inset: -3px; border-radius: 9px; background: var(--accent); opacity: 0; }
+      .task em { margin-left: auto; font-style: normal; font-size: 24px; color: var(--accent); font-weight: 640; opacity: 0; }
+      #panel .btn { margin: 14px 0 0; width: 100%; justify-content: center; height: 72px; font-size: 30px; background: var(--accent); }
+
+      #cursor { left: 0; top: 0; width: 72px; height: 72px; z-index: 9; opacity: 0; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.25)); }
+
+      /* end card */
+      #s-end { z-index: 10; }
+      #endbg { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 50% at 50% 40%, #fff 0%, var(--paper) 70%); }
+      #endglow { left: 190px; top: 380px; width: 700px; height: 420px; border-radius: 50%; filter: blur(120px); background: var(--accent-soft); }
+      #gl { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; }
+      #endLine { top: 790px; left: 90px; width: 900px; font-size: 54px; text-wrap: balance; font-weight: 600; letter-spacing: -0.035em; line-height: 1.15; text-align: center; }
+      #endUrl { top: 975px; left: 0; width: 1080px; text-align: center; font-size: 32px; font-weight: 560; color: var(--muted); letter-spacing: 0.01em; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-width="__WIDTH__" data-height="__HEIGHT__" data-fps="__FPS__">
+      <div id="bg" class="clip scene" data-start="0" data-duration="__DURATION__" data-track-index="0">
+        <div id="dots"></div><div id="glow1" class="glow"></div><div id="glow2" class="glow"></div>
+      </div>
+
+      <div id="s-main" class="clip scene" data-start="__C_main__" data-duration="__D_main__" data-track-index="1">
+        <div id="hook" class="abs head"><div id="h1"></div><div class="l2" id="h2"></div><div class="caret" id="cr0"></div></div>
+        <div id="apHead" class="abs head"><div id="ah"></div><div class="caret" id="cr2"></div></div>
+
+        <div id="panel" class="abs">
+          <div class="t" id="ptitle"></div>
+          <div id="tasks"></div>
+          <div class="btn" id="planBtn"></div>
+        </div>
+
+        <div id="cal" class="abs">
+          <div class="top"><div class="t" id="ctitle"></div>
+            <div class="chip" id="chip"><span class="draft">Draft</span><span class="ok">&#10003; Approved</span></div>
+            <div class="btn" id="apBtn"></div>
+          </div>
+          <div class="days" id="days"></div>
+          <div id="grid"></div>
+        </div>
+
+        <div id="band" class="abs"><div class="edge"></div><div id="turn" class="abs head"><div id="tt"></div><div class="caret" id="cr1"></div></div></div>
+
+        <svg id="cursor" class="abs" viewBox="0 0 72 72"><path d="M10 6 L10 56 L23 44 L32 64 L41 60 L32 41 L50 41 Z" fill="#fff" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/></svg>
+      </div>
+
+      <div id="s-end" class="clip scene" data-start="__C_end__" data-duration="__D_end__" data-track-index="2">
+        <div id="endbg"></div><div id="endglow" class="abs"></div>
+        <canvas id="gl" width="1080" height="1350"></canvas>
+        <div id="endLine" class="abs"></div>
+        <div id="endUrl" class="abs"></div>
+      </div>
+
+      <audio id="mix" class="clip" src="assets/mix.wav" data-start="0" data-duration="__DURATION__" data-track-index="20" data-volume="1"></audio>
+    </div>
+
+    <script>
+      // Every visible state is a pure function of timeline time (HyperFrames seeks frame by frame).
+      const C = __CUES__;
+      const BRAND = __BRAND__;
+      const $ = (s) => document.querySelector(s);
+      const IN = "expo.out", OUT = "power3.in", IO = "power3.inOut";
+      const SLOT = 38, GUT = 76, COLW = (896 - GUT) / 5; // grid geometry (px): half hour slot, hour gutter, day column
+      const TIP = { x: 10, y: 6 };                          // the arrow tip inside the 72 px cursor box
+
+      // ---- typed text: one span per character, visibility is a function of time ----
+      function fill(el, text, boldWord) {
+        el.innerHTML = ""; const out = [];
+        [...text].forEach((ch) => { const s = document.createElement("span"); s.className = "ch"; s.textContent = ch; el.appendChild(s); out.push(s); });
+        if (boldWord) { const i = text.indexOf(boldWord); if (i >= 0) out.slice(i, i + boldWord.length).forEach((s) => s.classList.add("b")); }
+        return out;
+      }
+      const typed = (t, s, cps, n) => Math.max(0, Math.min(n, Math.floor((t - s) * cps + 1e-6)));
+      const showN = (chars, n) => chars.forEach((c, i) => (c.style.opacity = i < n ? 1 : 0));
+      const blink = (t, busy) => (busy ? 1 : Math.floor(t * 2.4) % 2 === 0 ? 1 : 0.12);
+      function caretTo(caret, chars, n, h) {
+        const ref = chars[Math.max(0, n - 1)];
+        const x = n > 0 ? ref.offsetLeft + ref.offsetWidth + 6 : ref.offsetLeft - 4;
+        caret.style.height = h + "px";
+        caret.style.transform = `translate(${x}px, ${ref.offsetTop + (ref.offsetHeight - h) / 2}px)`;
+      }
+
+      // ---- static content from the cues ----
+      const H1 = fill($("#h1"), C.hook1), H2 = fill($("#h2"), C.hook2), TT = fill($("#tt"), C.turnText, C.brandName), AH = fill($("#ah"), C.approveText);
+      $("#ptitle").textContent = C.panelTitle; $("#planBtn").textContent = C.button; $("#ctitle").textContent = C.calTitle; $("#apBtn").textContent = C.approveBtn;
+      $("#days").innerHTML = C.days.map((d) => `<div>${d}</div>`).join("");
+      $("#tasks").innerHTML = C.tasks.map((t, i) => `<div class="task" id="task${i}"><i><b></b></i>${t.label}<em>Scheduled</em></div>`).join("");
+      const grid = $("#grid");
+      for (let h = 0; h <= 8; h++) {
+        if (h < 8) grid.insertAdjacentHTML("beforeend", `<div class="row" style="top:${h * 2 * SLOT}px"></div>`);
+        if (h < 8) grid.insertAdjacentHTML("beforeend", `<div class="hr" style="top:${h * 2 * SLOT + 16}px">${9 + h}:00</div>`);
+      }
+      const place = (el, d, s, n) => { el.style.left = GUT + d * COLW + 5 + "px"; el.style.top = s * SLOT + 3 + "px"; el.style.width = COLW - 10 + "px"; el.style.height = n * SLOT - 6 + "px"; };
+      const meets = C.meetings.map((m, i) => { const el = document.createElement("div"); el.className = "blk meet" + (m.n === 1 ? " s1" : ""); el.id = "m" + i; el.textContent = m.label; place(el, m.d, m.s, m.n); grid.appendChild(el); return el; });
+      const focus = C.tasks.map((t, i) => { const el = document.createElement("div"); el.className = "blk focus"; el.id = "f" + i; el.textContent = t.label; place(el, t.d, t.s, t.n); grid.appendChild(el); return el; });
+      $("#endLine").textContent = C.endLine; $("#endUrl").textContent = C.url;
+
+      function renderType(t) {
+        H1.forEach((c) => (c.style.opacity = 1));
+        const n2 = typed(t, C.hookType, C.cpsHook, H2.length); showN(H2, n2);
+        caretTo($("#cr0"), n2 > 0 ? H2 : H1, n2 > 0 ? n2 : H1.length, 84);
+        $("#cr0").style.opacity = t < C.open - 0.2 ? blink(t, t >= C.hookType && t < C.hookEnd) : 0;
+        const nt = typed(t, C.turnType, C.cpsTurn, TT.length); showN(TT, nt); caretTo($("#cr1"), TT, nt, 88);
+        $("#cr1").style.opacity = t >= C.turn + 0.2 && t < C.plan ? blink(t, t >= C.turnType && t < C.turnEnd) : 0;
+        const na = typed(t, C.approveType, C.cpsApprove, AH.length); showN(AH, na); caretTo($("#cr2"), AH, na, 82);
+        $("#cr2").style.opacity = t >= C.approveType - 0.1 && t < C.end - 0.3 ? blink(t, t >= C.approveType && t < C.approveEnd) : 0;
+      }
+
+      function build() {
+        const tl = gsap.timeline({ paused: true });
+        const D = C.duration, clk = { t: 0 };
+        tl.fromTo(clk, { t: 0 }, { t: D, duration: D, ease: "none", onUpdate() { renderType(clk.t); } }, 0);
+        tl.fromTo("#glow1", { x: 0, y: 0 }, { x: 180, y: -80, duration: D, ease: "sine.inOut" }, 0);
+        tl.fromTo("#glow2", { x: 0, y: 0 }, { x: -160, y: 60, duration: D, ease: "sine.inOut" }, 0);
+
+        // ---- card states, measured from the layout ----
+        const cal = $("#cal"), panel = $("#panel"), calH = cal.offsetHeight, panH = panel.offsetHeight;
+        const P3 = { transformPerspective: 1800, transformOrigin: "50% 0%" };
+        const S = {
+          hook: { y: 430, scale: 0.9, rotationX: 16 },
+          open: { y: Math.round((1350 - calH) / 2), scale: 1, rotationX: 0 },
+          turn: { y: 560, scale: 0.78, rotationX: 12 },
+          plan: { y: 84 + panH + 40, scale: 0.92, rotationX: 0 },
+          approve: { y: 330, scale: 1, rotationX: 0 },
+        };
+        gsap.set(cal, { ...S.hook, ...P3 });
+        tl.to(cal, { ...S.open, duration: 0.9, ease: IO }, C.open - 0.1);
+        tl.to(cal, { ...S.turn, duration: 0.8, ease: IO }, C.turn - 0.15);
+        tl.to(cal, { ...S.plan, duration: 0.9, ease: IO }, C.plan - 0.1);
+        tl.to(cal, { ...S.approve, duration: 0.9, ease: IO }, C.approve - 0.05);
+
+        // hook: holds, then lifts away as the calendar comes forward
+        tl.fromTo("#hook", { scale: 1 }, { scale: 1.03, duration: C.open, ease: "none" }, 0);
+        tl.to("#hook", { y: -60, opacity: 0, filter: "blur(10px)", duration: 0.45, ease: OUT }, C.open - 0.2);
+
+        // meetings drop in one per half beat and pile up
+        meets.forEach((el, i) => tl.fromTo(el, { y: -26, scale: 0.86, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.42, ease: "back.out(2.2)" }, C.meetings[i].t));
+        focus.forEach((el) => gsap.set(el, { opacity: 0 }));
+
+        // the turn: the dark band sweeps down, the line types, the band lifts
+        gsap.set("#band", { yPercent: -101 });
+        tl.to("#band", { yPercent: 0, duration: 0.6, ease: IO }, C.turn - 0.3);
+        tl.to("#band", { yPercent: -101, duration: 0.7, ease: IO }, C.plan - 0.2);
+
+        // the panel arrives; the cursor lands on "Plan my week" (target measured, not guessed)
+        const planY = 84;
+        gsap.set(panel, { y: planY - 120, opacity: 0 });
+        tl.to(panel, { y: planY, opacity: 1, duration: 0.7, ease: IN }, C.plan);
+        const btn = $("#planBtn"), pb = { x: 90 + btn.offsetLeft + btn.offsetWidth * 0.62, y: planY + btn.offsetTop + btn.offsetHeight * 0.55 };
+        const cur = $("#cursor");
+        gsap.set(cur, { x: 900, y: 1300, opacity: 0 });
+        tl.to(cur, { opacity: 1, duration: 0.2 }, C.cursorIn);
+        tl.to(cur, { x: pb.x - TIP.x, y: pb.y - TIP.y, duration: C.click - C.cursorIn - 0.12, ease: "power3.inOut" }, C.cursorIn);
+        tl.to(cur, { keyframes: [{ scale: 0.86, duration: 0.07 }, { scale: 1, duration: 0.18 }] , transformOrigin: "14% 8%" }, C.click - 0.03);
+        tl.to(btn, { keyframes: [{ scale: 0.95, duration: 0.07 }, { scale: 1, duration: 0.25, ease: "back.out(3)" }] }, C.click - 0.03);
+
+        // the plan: meetings slide to their new slots, each task flies from its row into a focus block
+        meets.forEach((el, i) => { const m = C.meetings[i]; tl.to(el, { x: (m.d2 - m.d) * COLW, y: (m.s2 - m.s) * SLOT, duration: 0.7, ease: IO }, C.fly + 0.02 * i); });
+        const sc = S.plan.scale, calX0 = 60 + 480 * (1 - sc); // the card's left edge on screen in the plan state
+        focus.forEach((el, i) => {
+          const row = $("#task" + i), tk = C.tasks[i];
+          const rowScr = { x: 90 + 30 + row.offsetLeft, y: planY + row.offsetTop };
+          const blkScr = { x: calX0 + (32 + el.offsetLeft) * sc, y: S.plan.y + (grid.offsetTop + el.offsetTop) * sc };
+          tl.fromTo(el, { x: (rowScr.x - blkScr.x) / sc, y: (rowScr.y - blkScr.y) / sc, scale: 0.5, opacity: 0, transformOrigin: "0% 0%" },
+            { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.75, ease: "power3.out" }, tk.t);
+          tl.to(`#task${i} i b`, { opacity: 1, duration: 0.15 }, tk.t);
+          tl.fromTo(`#task${i} em`, { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.3 }, tk.t + 0.25);
+        });
+
+        // approve: the panel leaves, the headline types, the cursor clicks Approve, Draft turns Approved
+        tl.to(panel, { y: planY - 80, opacity: 0, filter: "blur(8px)", duration: 0.45, ease: OUT }, C.approve - 0.2);
+        const ab = $("#apBtn"), top = ab.parentElement;
+        const abScr = { x: 60 + top.offsetLeft + ab.offsetLeft + ab.offsetWidth * 0.5, y: S.approve.y + top.offsetTop + ab.offsetTop + ab.offsetHeight * 0.55 };
+        tl.to(cur, { x: abScr.x - TIP.x, y: abScr.y - TIP.y, duration: C.click2 - C.approve - 0.25, ease: "power3.inOut" }, C.approve + 0.1);
+        tl.to(cur, { keyframes: [{ scale: 0.86, duration: 0.07 }, { scale: 1, duration: 0.18 }], transformOrigin: "14% 8%" }, C.click2 - 0.03);
+        tl.to(ab, { keyframes: [{ scale: 0.94, duration: 0.07 }, { scale: 1, duration: 0.25, ease: "back.out(3)" }] }, C.click2 - 0.03);
+        tl.to("#chip .draft", { opacity: 0, duration: 0.2 }, C.approved);
+        tl.fromTo("#chip .ok", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.6)" }, C.approved);
+        focus.forEach((el, i) => tl.to(el, { keyframes: [{ scale: 1.04, duration: 0.14 }, { scale: 1, duration: 0.4, ease: "back.out(2)" }], transformOrigin: "50% 50%" }, C.approved + 0.08 * i));
+        tl.to(cur, { opacity: 0, duration: 0.3 }, C.approved + 0.6);
+        gsap.set("#apHead", { opacity: 1 });
+
+        // exit to the end card: everything pushes back
+        tl.to(["#cal", "#apHead"], { scale: 0.9, opacity: 0, filter: "blur(10px)", duration: 0.4, ease: OUT }, C.end - 0.35);
+
+        // end card copy
+        tl.fromTo("#endLine", { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: IN }, C.endLineT);
+        tl.fromTo("#endUrl", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: IN }, C.endUrlT);
+        tl.fromTo("#endglow", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 0.9, duration: 1.4, ease: "sine.out" }, C.end);
+        return tl;
+      }
+
+      // ---- the 3D logo: the brand SVG extruded with three.js, drawn from hf-seek time ----
+      const GL = { ready: false, render: () => {} };
+      const seg = (t, a, b, e = (x) => x) => e(Math.max(0, Math.min(1, (t - a) / (b - a))));
+      const ease = { out: (x) => 1 - Math.pow(1 - x, 4), sine: (x) => 0.5 - Math.cos(Math.PI * x) / 2 };
+      const mix = (a, b, k) => a + (b - a) * k;
+      async function setup3D() {
+        const L = BRAND.logo3d || {};
+        const lin = (hex) => new THREE.Color(hex).convertSRGBToLinear(); // brand hex is sRGB; the renderer works in linear
+        const renderer = new THREE.WebGLRenderer({ canvas: $("#gl"), antialias: true, alpha: true, preserveDrawingBuffer: true });
+        renderer.setPixelRatio(1); renderer.setSize(1080, 1350, false);
+        renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        const scene = new THREE.Scene();
+        scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+        const camera = new THREE.PerspectiveCamera(30, 1080 / 1350, 0.1, 100); camera.position.set(0, 0, 8);
+        const key = new THREE.DirectionalLight(0xffffff, 1.3); key.position.set(-3, 4, 6); scene.add(key);
+        const rim = new THREE.PointLight(lin(L.rim || "#ffffff"), 2.4, 20); rim.position.set(4, 1, 3); scene.add(rim);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.25));
+        const svg = await new THREE.SVGLoader().loadAsync("assets/brand/logo3d.svg");
+        const logo = new THREE.Group(), lg = new THREE.Group(); logo.add(lg); scene.add(logo);
+        const faceM = new THREE.MeshBasicMaterial({ color: lin(L.face || "#111111"), toneMapped: false }); // flat faces read like the printed mark
+        const sideM = new THREE.MeshStandardMaterial({ color: lin(L.side || "#888888"), metalness: 0.2, roughness: 0.35, envMapIntensity: 0.5,
+          emissive: lin(L.side || "#888888"), emissiveIntensity: 0.18 });
+        svg.paths.forEach((p) => THREE.SVGLoader.createShapes(p).forEach((sh) => {
+          const geo = new THREE.ExtrudeGeometry(sh, { depth: L.depth || 18, bevelEnabled: true, bevelThickness: 2.4, bevelSize: 1.2, bevelSegments: 4, curveSegments: 24 });
+          lg.add(new THREE.Mesh(geo, [faceM, sideM]));
+        }));
+        lg.rotation.x = Math.PI; // SVG y points down; a half turn keeps the faces toward the camera
+        const box = new THREE.Box3().setFromObject(lg), sz = box.getSize(new THREE.Vector3());
+        const s = (L.width_world || 2.3) / sz.x; lg.scale.set(s, s, s); box.setFromObject(lg); lg.position.sub(box.getCenter(new THREE.Vector3()));
+        const yaw0 = -((L.max_yaw_deg || 34) * Math.PI) / 180; // starts turned, never edge on, so it reads from its first frame
+        function render(t) {
+          const on = t >= C.end - 0.2;
+          logo.visible = on;
+          if (on) {
+            const kIn = seg(t, C.end - 0.2, C.end + 1.3, ease.out), settle = seg(t, C.end + 1.2, C.duration, ease.sine);
+            logo.position.set(0, mix(0.36, 0.44, kIn), mix(-4.2, 0, kIn));
+            logo.rotation.set(mix(0.18, 0, kIn), mix(yaw0, 0, kIn) + mix(0, 0.12, settle) - 0.06, 0);
+            rim.position.set(mix(-4, 4, seg(t, C.end, C.end + 2.6)), 1.2, 0.6);
+          }
+          renderer.render(scene, camera);
+        }
+        GL.render = render; GL.ready = true; render(0);
+      }
+      window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.gl = setup3D();
+      window.addEventListener("hf-seek", (e) => { if (GL.ready) GL.render(e.detail.time); });
+
+      const fam = getComputedStyle(document.documentElement).getPropertyValue("--font-display").split(",")[0].trim();
+      document.fonts.load(`640 80px ${fam}`).then(() => document.fonts.ready).then(() => {
+        const tl = build();
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+        tl.seek(0);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "slug": "acme-week",
+  "title": "Plan my week",
+  "template": "music-only",
+  "brand": "../../brands/acme/brand.json",
+  "music": {
+    "seed": 20261208,
+    "sfx_level": 1.0,
+    "master": 0.5,
+    "fade": 0.6
+  },
+  "audio": {
+    "music_db": -2.0
+  },
+  "budget": {
+    "tts_chars": 0,
+    "new_sfx": 0
+  },
+  "sfx": {},
+  "voice": {
+    "lines": []
+  },
+  "copy_checked_fields": [
+    "hook1",
+    "hook2",
+    "turnText",
+    "approveText",
+    "endLine",
+    "url",
+    "tasks",
+    "meetings",
+    "panelTitle",
+    "button",
+    "approveBtn",
+    "calTitle"
+  ]
+}

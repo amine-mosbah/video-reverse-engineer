@@ -1,0 +1,12 @@
+{
+  "name": "vre-build-video",
+  "private": true,
+  "description": "Node dependencies for the build-video skill: headless Chrome control for the offline music render, three.js and GSAP copied into each film.",
+  "type": "module",
+  "engines": { "node": ">=22.19" },
+  "dependencies": {
+    "gsap": "3.15.0",
+    "puppeteer-core": "25.19.0",
+    "three": "0.147.0"
+  }
+}

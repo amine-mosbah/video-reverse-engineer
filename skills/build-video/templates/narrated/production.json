@@ -1,0 +1,21 @@
+{
+  "slug": "narrated",
+  "title": "Three meetings",
+  "template": "narrated",
+  "brand": "../../brands/acme/brand.json",
+  "music": { "seed": 20261209, "sfx_level": 0.8, "master": 0.5, "fade": 0.8 },
+  "audio": { "music_db": -4.0 },
+  "budget": { "tts_chars": 1500, "new_sfx": 0 },
+  "sfx": {},
+  "voice": {
+    "lines": [
+      { "id": "N1", "text": "Most weeks are planned by whoever books first.", "screen": "Planned by whoever books first" },
+      { "id": "N2", "text": "So the work that matters gets the gaps.", "screen": "The work that matters gets the gaps" },
+      { "id": "N3", "text": "Acme blocks time for it before the week starts.", "screen": "Time for it, before the week starts" },
+      { "id": "N4", "text": "Acme. Plan the week your team will actually have.", "screen": "", "end": true }
+    ]
+  },
+  "gap": 0.45,
+  "copy_checked_fields": ["screens", "captions", "endLine", "url"],
+  "qa_stills": []
+}
