@@ -15,4 +15,4 @@ python3 skills/build-video/scripts/run.py productions/acme-week
 
 Last verified result: 1080x1350, 30 fps, 16.77 s, -14.1 LUFS integrated, -1.9 dBTP true peak, `qa.py` PASS, upstream `verify.sh` PASS.
 
-Outputs (git-ignored): `renders/acme-week.mp4`, `qa/QA.md`, `qa/contact.jpg`.
+Outputs (git-ignored): `renders/acme-week.mp4`, `qa/QA.md`, `qa/acme-week.contact-1fps.jpg`.
