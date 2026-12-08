@@ -87,16 +87,16 @@
         tl.fromTo("#glow", { x: -60, scale: 0.9 }, { x: 80, scale: 1.1, duration: D, ease: "sine.inOut" }, 0);
         body.forEach((l, i) => {
           const next = body[i + 1] ? body[i + 1].t0 : C.end;
-          const el = `#L${i}`, words = document.querySelectorAll(`${el} .w`);
+          const el = document.getElementById("L" + i), kick = document.getElementById("K" + i), words = Array.from(el.getElementsByClassName("w"));
           // the headline arrives just before its line starts and leaves just before the next one
           // the first headline is on screen from frame 0 (frame 0 is the thumbnail); later ones rise in
           if (i === 0) gsap.set(el, { opacity: 1 });
           else tl.fromTo(el, { opacity: 0, y: 40, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: IN }, l.t0 - 0.3);
           tl.to(el, { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.3, ease: OUT }, next - 0.32);
-          tl.fromTo(`#K${i}`, { opacity: 0, y: 60, rotationX: 30, transformPerspective: 900 }, { opacity: 1, y: 0, rotationX: 8, duration: 0.7, ease: IN }, l.t0);
-          tl.to(`#K${i}`, { opacity: 0, y: 40, duration: 0.3, ease: OUT }, next - 0.32);
+          tl.fromTo(kick, { opacity: 0, y: 60, rotationX: 30, transformPerspective: 900 }, { opacity: 1, y: 0, rotationX: 8, duration: 0.7, ease: IN }, l.t0);
+          tl.to(kick, { opacity: 0, y: 40, duration: 0.3, ease: OUT }, next - 0.32);
           // each on-screen word brightens on the spoken word that matches it, else spread over the line
-          if (i === 0) { words.forEach((w) => gsap.set(w, { opacity: 1 })); return; } // the hook reads in full from frame 0
+          if (i === 0) { gsap.set(words, { opacity: 1 }); return; } // the hook reads in full from frame 0
           words.forEach((w, j) => {
             const hit = l.words.find((x) => norm(x.w) === norm(w.textContent));
             const at = hit ? hit.t0 : l.t0 + (j / words.length) * (l.t1 - l.t0);
