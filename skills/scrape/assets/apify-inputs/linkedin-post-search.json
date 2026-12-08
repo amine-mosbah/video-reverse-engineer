@@ -1,0 +1,12 @@
+{
+  "searchQueries": [
+    "your category keyword",
+    "a problem your buyers talk about"
+  ],
+  "contentType": "videos",
+  "postedLimit": "6months",
+  "sortBy": "relevance",
+  "maxPosts": 200,
+  "scrapeReactions": false,
+  "scrapeComments": false
+}

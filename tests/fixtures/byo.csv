@@ -1,0 +1,13 @@
+URL,Company,Date,Type,Reactions,Comments,Reposts,Caption
+https://example.com/post/0,initech-labs,2026-01-10,video,20,0,0,"Caption 0, line one.
+Line two of caption 0."
+https://example.com/post/1,initech-labs,2026-02-10,video,35,1,0,"Caption 1, line one.
+Line two of caption 1."
+https://example.com/post/2,initech-labs,2026-03-10,video,50,2,1,"Caption 2, line one.
+Line two of caption 2."
+https://example.com/post/3,initech-labs,2026-04-10,video,65,3,1,"Caption 3, line one.
+Line two of caption 3."
+https://example.com/post/4,initech-labs,2026-05-10,video,80,4,2,"Caption 4, line one.
+Line two of caption 4."
+https://example.com/post/5,initech-labs,2026-06-10,video,95,5,2,"Caption 5, line one.
+Line two of caption 5."

@@ -1,0 +1,45 @@
+# Secrets: never commit keys or key files
+.env
+.env.*
+!.env.example
+*.key
+secrets/
+.secrets/
+
+# Scraped and downloaded data (other people's content stays local)
+data/
+!skills/**/data/
+work/
+
+# Renders and generated media
+renders/
+**/renders/
+**/film/assets/music.wav
+**/film/assets/mix.wav
+**/film/assets/voice.wav
+**/film/assets/js/
+**/film/assets/fonts/
+**/film/assets/brand/
+**/film/index.html
+**/film/.hyperframes/
+**/qa/
+**/audio/
+**/sfx-cache/
+**/music/music.html
+posts/out/
+showcase/site/
+showcase/bundle/
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+
+# Tooling
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.deps/
+.DS_Store

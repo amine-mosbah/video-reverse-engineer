@@ -1,0 +1,9 @@
+{
+  "weights": { "likes": 1, "comments": 2, "shares": 3 },
+  "views_platforms": ["youtube"],
+  "min_age_days": 7,
+  "min_baseline": 5,
+  "relevant_regex": "planning|calendar|schedule|workflow|team",
+  "relevant_sources": ["video search"],
+  "shortlist": { "media": ["video", "short"], "per_source": 15, "max_confound_share": 0.2, "min_basis": 0 }
+}

@@ -1,0 +1,9 @@
+{
+  "targetUrls": [
+    "https://www.linkedin.com/in/a-founder-you-follow/"
+  ],
+  "postedLimit": "year",
+  "maxPosts": 100,
+  "scrapeReactions": false,
+  "scrapeComments": false
+}

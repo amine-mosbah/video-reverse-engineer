@@ -1,0 +1,10 @@
+{
+  "targetUrls": [
+    "https://www.linkedin.com/company/your-competitor-one/",
+    "https://www.linkedin.com/company/your-competitor-two/"
+  ],
+  "postedLimit": "year",
+  "maxPosts": 150,
+  "scrapeReactions": false,
+  "scrapeComments": false
+}

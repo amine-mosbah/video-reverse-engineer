@@ -1,0 +1,11 @@
+{
+  "_comment": "Pools group channels for reporting. Channel ids start with UC. Searches are plain queries. Keyword filter is optional per pool.",
+  "pools": {
+    "competitor": { "channels": { "Competitor One": "UCxxxxxxxxxxxxxxxxxxxxxx" } },
+    "inspiration": { "channels": { "A brand with great video": "UCyyyyyyyyyyyyyyyyyyyyyy" } },
+    "campaigns": { "channels": {}, "keyword_filter": "scam|fraud|launch|product" }
+  },
+  "searches": ["your category product video", "your category explainer"],
+  "per_tab": { "videos": 400, "shorts": 200 },
+  "pick": { "popular": 10, "recent_top": 10, "latest": 4, "recent_window": 60, "search_top": 10 }
+}

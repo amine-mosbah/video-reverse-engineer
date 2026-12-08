@@ -1,0 +1,67 @@
+{
+  "$schema_doc": "See README.md 'Set up your own brand'. Paths are relative to this file.",
+  "name": "Acme",
+  "legal_name": "Acme (a fictional demo company)",
+  "url": "acme.example",
+  "tagline": "Plan the week your team will actually have.",
+  "end_line": "Plan the week your team will actually have.",
+  "product": "A fictional planning app used only to demo this toolkit.",
+  "colors": {
+    "paper": "#F6F4EF",
+    "ink": "#0F1222",
+    "muted": "#646A7C",
+    "line": "#E5E2DA",
+    "accent": "#FF5B2E",
+    "accent_soft": "#FFE3D6",
+    "glow": "#FFB38F",
+    "deep": "#1E2A5A",
+    "night": "#0B0E1C",
+    "ok": "#1F9D63",
+    "ok_soft": "#DDF3E7"
+  },
+  "fonts": {
+    "display": { "family": "Geist", "file": "fonts/Geist.ttf", "weight": "100 900" },
+    "body": { "family": "Geist", "file": "fonts/Geist.ttf", "weight": "100 900" },
+    "bold_file": "fonts/Geist-Bold.ttf",
+    "license": "fonts/OFL.txt"
+  },
+  "logo": {
+    "ink": "logo-ink.svg",
+    "light": "logo-light.svg",
+    "accent": "logo-accent.svg",
+    "mark_ink": "mark-ink.svg",
+    "mark_light": "mark-light.svg"
+  },
+  "logo3d": {
+    "svg": "logo-ink.svg",
+    "face": "#0F1222",
+    "side": "#FF5B2E",
+    "rim": "#FFB38F",
+    "depth": 18,
+    "max_yaw_deg": 34,
+    "width_world": 2.3
+  },
+  "format": { "width": 1080, "height": 1350, "fps": 30 },
+  "audio": { "lufs": -14, "true_peak": -1.5 },
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v3",
+    "voice_id": "",
+    "settings": { "stability": 0.5, "similarity_boost": 0.75, "use_speaker_boost": true },
+    "seed": 20261208,
+    "words_per_second": [1.7, 2.2]
+  },
+  "rules": {
+    "banned_chars": ["—", "–", "!"],
+    "banned_phrases": ["game changer", "revolutionary", "AI-powered", "seamless", "next level", "unlock"],
+    "no_emoji": true,
+    "min_primary_px": 34,
+    "min_secondary_px": 24,
+    "fictional_only": true,
+    "notes": [
+      "Every company, person and email address shown on screen is fictional.",
+      "Numbers on screen are either sourced in the caption or tagged 'Sample data'.",
+      "The logo has no box around it."
+    ]
+  }
+}
