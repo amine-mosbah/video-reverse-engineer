@@ -1,0 +1,11 @@
+# Heavier optional tools, pinned. Each is used by one script and skipped cleanly when missing.
+
+# reverse-engineer: faces.py (face detection on reference frames)
+opencv-python-headless==4.11.0.86
+
+# qa: asr_check.py speech check. One of these: mlx-whisper on Apple silicon, faster-whisper elsewhere.
+mlx-whisper==0.4.3; sys_platform == "darwin" and platform_machine == "arm64"
+faster-whisper==1.2.1; sys_platform != "darwin" or platform_machine != "arm64"
+
+# rea-video (stem separation, OCR, transcripts) is not listed here: it installs from upstream into its
+# own virtualenv with skills/reverse-engineer/scripts/rea_video_setup.sh.

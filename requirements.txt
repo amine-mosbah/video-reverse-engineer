@@ -1,0 +1,9 @@
+# The core scripts use only the Python standard library (Python 3.10 or newer).
+# These are the optional extras, pinned. Install what you need:
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+
+# scrape: public YouTube metadata and downloads (update it if YouTube downloads start failing)
+yt-dlp==2026.11.23
+
+# build-video: logo_svg.py turns a wordmark into SVG outlines
+fonttools==4.60.1
