@@ -1,0 +1,26 @@
+{
+  "brand": "../../../../brands/acme/brand.json",
+  "strict": true,
+  "shots": [
+    {
+      "page": "screen.html",
+      "out": "out/screen.png",
+      "w": 780,
+      "h": 1688,
+      "lint": false
+    },
+    {
+      "page": "/_kit/phone.html",
+      "out": "out/phone.png",
+      "w": 760,
+      "h": 1064,
+      "transparent": true,
+      "lint": false,
+      "hash": "img=/out/screen.png&rx=6&ry=-24&rz=5&size=2.75&x=-0.12&fov=22"
+    },
+    {
+      "page": "post.html",
+      "out": "out/post.png"
+    }
+  ]
+}

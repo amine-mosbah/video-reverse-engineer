@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/_brand/brand.css"><link rel="stylesheet" href="/_kit/base.css">
+<style>
+  /* An app screen drawn in HTML at phone resolution (780x1688, 2x of 390x844). It becomes the phone's
+     screen texture, so text can be smaller than the post minimum: it is scaled down on the post anyway,
+     and lint is off for this shot. Replace the content with your own product's screen. */
+  body { background: var(--paper); }
+  .bar { height: 120px; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 64px 18px; font-size: 30px; font-weight: 600; }
+  .hd { padding: 36px 48px 0; }
+  .hd .t { font-family: var(--font-display); font-size: 68px; font-weight: 700; letter-spacing: -0.03em; }
+  .hd .s { font-size: 30px; color: var(--muted); margin-top: 6px; }
+  .days { display: flex; gap: 14px; padding: 34px 48px 26px; }
+  .days div { flex: 1; height: 104px; border-radius: 26px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 24px; color: var(--muted); box-shadow: 0 2px 0 var(--line); }
+  .days b { font-size: 36px; color: var(--ink); }
+  .days .on { background: var(--ink); color: var(--paper); } .days .on b { color: var(--paper); }
+  .list { padding: 0 48px; display: flex; flex-direction: column; gap: 18px; }
+  .row { display: flex; gap: 22px; align-items: stretch; }
+  .tm { width: 96px; font-size: 26px; color: var(--muted); padding-top: 20px; }
+  .ev { flex: 1; border-radius: 24px; padding: 20px 26px; background: #fff; border: 2px solid var(--line); }
+  .ev .n { font-size: 32px; font-weight: 600; } .ev .d { font-size: 24px; color: var(--muted); margin-top: 4px; }
+  .ev.focus { background: var(--accent-soft); border-color: transparent; border-left: 10px solid var(--accent); }
+  .ev.focus .d { color: var(--accent); font-weight: 600; }
+  .btn { position: absolute; left: 48px; right: 48px; bottom: 80px; height: 120px; border-radius: 60px; background: var(--accent); color: #fff; font-size: 38px; font-weight: 650; display: flex; align-items: center; justify-content: center; }
+</style></head>
+<body><div class="frame">
+  <div class="bar"><span>9:41</span><span>100%</span></div>
+  <div class="hd"><div class="t">This week</div><div class="s">3 focus blocks added</div></div>
+  <div class="days"><div>Mon<b>8</b></div><div class="on">Tue<b>9</b></div><div>Wed<b>10</b></div><div>Thu<b>11</b></div><div>Fri<b>12</b></div></div>
+  <div class="list">
+    <div class="row"><div class="tm">9:00</div><div class="ev"><div class="n">Team stand up</div><div class="d">15 min</div></div></div>
+    <div class="row"><div class="tm">9:30</div><div class="ev focus" style="min-height:250px"><div class="n">Deep work: launch plan</div><div class="d">Focus, 2 hours</div></div></div>
+    <div class="row"><div class="tm">12:00</div><div class="ev"><div class="n">Lunch</div><div class="d">1 hour</div></div></div>
+    <div class="row"><div class="tm">1:30</div><div class="ev"><div class="n">Design review</div><div class="d">45 min</div></div></div>
+    <div class="row"><div class="tm">3:00</div><div class="ev focus" style="min-height:170px"><div class="n">Write the brief</div><div class="d">Focus, 90 min</div></div></div>
+  </div>
+  <div class="btn">Approve plan</div>
+</div></body></html>

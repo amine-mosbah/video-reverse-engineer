@@ -27,7 +27,7 @@ productions/**/audio/
 productions/**/sfx/
 **/sfx-cache/
 **/music/music.html
-posts/out/
+**/out/
 showcase/site/
 showcase/bundle/
 *.mp4

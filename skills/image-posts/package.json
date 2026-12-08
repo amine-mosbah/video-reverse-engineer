@@ -1,0 +1,11 @@
+{
+  "name": "vre-image-posts",
+  "private": true,
+  "description": "Node dependencies for the image-posts skill: headless Chrome control and three.js for 3D stills.",
+  "type": "module",
+  "engines": { "node": ">=22.19" },
+  "dependencies": {
+    "puppeteer-core": "25.19.0",
+    "three": "0.147.0"
+  }
+}

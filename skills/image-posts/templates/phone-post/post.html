@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/_brand/brand.css"><link rel="stylesheet" href="/_kit/base.css">
+<style>
+  /* A 4:5 product post: headline top left, a 3D phone (rendered by the shot before this one) on the
+     right, two chips that name what the screen shows, the URL in the foot. */
+  .frame { background: var(--paper); }
+  #glow { left: 420px; top: 520px; width: 760px; height: 760px; background: var(--glow); opacity: 0.55; }
+  #h { left: 72px; top: 220px; width: 600px; font-size: 104px; }
+  #sub { left: 72px; top: 680px; width: 420px; color: var(--muted); }
+  #phone { position: absolute; left: 470px; top: 330px; width: 700px; height: 980px; }
+  #c1 { left: 96px; top: 900px; } #c2 { left: 150px; top: 988px; }
+  .chip i { width: 12px; height: 12px; border-radius: 6px; background: var(--accent); }
+  .chip.ok i { background: var(--ok); }
+  .logo { left: 72px; top: 72px; width: 196px; height: 56px; background-position: left center; }
+</style></head>
+<body><div class="frame grain">
+  <div class="dots" style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 60%)"></div>
+  <div class="blob" id="glow"></div>
+  <div class="logo ink"></div>
+  <div class="abs h1" id="h">Your week, <span class="accent">planned before Monday.</span></div>
+  <div class="abs body" id="sub">Acme books focus time around your meetings. You approve it.</div>
+  <img id="phone" src="/out/phone.png" alt="">
+  <div class="abs chip" id="c1"><i></i>Deep work, 2 hours</div>
+  <div class="abs chip ok" id="c2"><i></i>3 meetings moved</div>
+  <div class="foot" style="justify-content: flex-start; gap: 24px"><span>acme.example</span><span class="sample">Sample data</span></div>
+</div></body></html>
