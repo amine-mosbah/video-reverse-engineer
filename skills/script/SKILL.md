@@ -6,7 +6,7 @@ description: Turn a reverse-engineered reference video into a new, original scri
 # Script
 
 **Input:** one or more `BREAKDOWN.md` files (from `reverse-engineer`), your `brand.json`, your approved claims list.
-**Output:** `scripts/<series>.md`, one section per video, in the format of `templates/script.md`, plus an optional build brief from `templates/build-brief.md`.
+**Output:** `productions/<series>-SCRIPTS.md`, one section per video, in the format of `templates/script.md`, plus an optional build brief from `templates/build-brief.md`.
 
 ## Steps
 1. Read the reference's "pattern in one line", the adopt list and the do-not-copy list.

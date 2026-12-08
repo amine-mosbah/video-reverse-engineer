@@ -12,7 +12,7 @@ your CSV export (bring your own)├─> scrape/normalize.py ─> data/posts.json
                                                                         │
              reverse-engineer: contact_sheet.sh, shots.py, (rea-video) ─> work/v01/BREAKDOWN.md, breakdown.json
                                                                         │
-                                  script: templates/script.md ──────────> productions/SCRIPTS.md, build brief
+                                  script: templates/script.md ──────────> productions/<series>-SCRIPTS.md, build brief
                                                                         │
      build-video: new_production.py, run.py (voice, cues, build, music, sfx, mix, render)
                                                                         │──> productions/<slug>/renders/<slug>.mp4

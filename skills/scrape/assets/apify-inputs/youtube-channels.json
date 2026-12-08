@@ -3,7 +3,7 @@
   "pools": {
     "competitor": { "channels": { "Competitor One": "UCxxxxxxxxxxxxxxxxxxxxxx" } },
     "inspiration": { "channels": { "A brand with great video": "UCyyyyyyyyyyyyyyyyyyyyyy" } },
-    "campaigns": { "channels": {}, "keyword_filter": "scam|fraud|launch|product" }
+    "campaigns": { "channels": {}, "keyword_filter": "launch|demo|product|explainer" }
   },
   "searches": ["your category product video", "your category explainer"],
   "per_tab": { "videos": 400, "shorts": 200 },
