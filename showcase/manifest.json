@@ -1,0 +1,23 @@
+{
+  "title": "Acme social pack",
+  "intro": "The demo outputs of this repo: one music-only product film and one image post, for a fictional brand.",
+  "brand": "../brands/acme/brand.json",
+  "items": [
+    {
+      "type": "video",
+      "title": "Plan my week",
+      "file": "../productions/acme-week/renders/acme-week.mp4",
+      "qa": "../productions/acme-week/qa/qa.json",
+      "poster_t": 12.8,
+      "caption": "Most teams plan the week around whoever books first.\n\nAcme looks at your tasks and your meetings, then blocks focus time before Monday starts. You approve the plan in one click.\n\nacme.example",
+      "notes": "Music only, no API keys. Original coded score at 120 BPM. Built with build-video, checked with qa."
+    },
+    {
+      "type": "image",
+      "title": "Planned before Monday",
+      "file": "../posts/acme-focus/out/post.png",
+      "caption": "Your week, planned before Monday.\n\nAcme books focus time around your meetings, and you approve it.\n\nacme.example",
+      "notes": "Image post with a procedural 3D phone. Built with image-posts. Sample data."
+    }
+  ]
+}

@@ -29,7 +29,7 @@ productions/**/sfx/
 **/music/music.html
 **/out/
 showcase/site/
-showcase/bundle/
+showcase/*.zip
 *.mp4
 *.mov
 *.webm
